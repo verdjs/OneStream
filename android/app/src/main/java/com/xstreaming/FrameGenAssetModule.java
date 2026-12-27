@@ -75,7 +75,7 @@ public final class FrameGenAssetModule extends ReactContextBaseJavaModule {
         WritableMap files = Arguments.createMap();
         boolean steam = LsfgRuntime.imported(reactContext, LsfgAsset.V4);
         files.putBoolean("steam", steam);
-        files.putBoolean("classic", steam && LsfgAsset.hasClassic(LsfgRuntime.asset(reactContext, LsfgAsset.V4)));
+        files.putBoolean("classic", LsfgRuntime.hasClassic(reactContext));
         files.putBoolean("dedicated", LsfgRuntime.imported(reactContext, LsfgAsset.V31));
         files.putString("preference", LsfgRuntime.preference(reactContext).name());
         promise.resolve(files);

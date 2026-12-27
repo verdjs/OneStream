@@ -235,8 +235,12 @@ export default function LsfgSettings({
             {row(
               0,
               'Lossless.dll',
-              files?.classic ? 'LSFG 4.0  ·  3.1 Classic' : 'LSFG 4.0',
-              !!files?.steam,
+              files?.steam && files?.classic
+                ? 'LSFG 4.0  ·  3.1 Classic'
+                : files?.classic
+                ? 'LSFG 3.1 Classic'
+                : 'LSFG 4.0',
+              !!(files?.steam || files?.classic),
               'file',
             )}
             {row(

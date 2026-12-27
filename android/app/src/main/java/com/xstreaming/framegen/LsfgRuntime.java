@@ -20,7 +20,14 @@ public final class LsfgRuntime {
         File dll = asset(context, model);
         return dll.isFile()
                 && model.acceptsStoredSize(dll.length())
-                && model.acceptsContents(dll);
+                && (model == LsfgAsset.V4 ? LsfgAsset.hasV4(dll) : model.acceptsContents(dll));
+    }
+
+    public static boolean hasClassic(Context context) {
+        File dll = asset(context, LsfgAsset.V4);
+        return dll.isFile()
+                && LsfgAsset.V4.acceptsStoredSize(dll.length())
+                && LsfgAsset.hasClassic(dll);
     }
 
     public static Lsfg31Backend preference(Context context) {
@@ -35,8 +42,7 @@ public final class LsfgRuntime {
 
     public static Lsfg31Backend[] candidates(Context context) {
         boolean dedicated = imported(context, LsfgAsset.V31);
-        boolean classic = imported(context, LsfgAsset.V4)
-                && LsfgAsset.hasClassic(asset(context, LsfgAsset.V4));
+        boolean classic = hasClassic(context);
         return preference(context).candidates(dedicated, classic);
     }
 

@@ -64,10 +64,14 @@ public class LsfgAssetTest {
 
     @Test public void detectsOptionalClassicResources() throws Exception {
         File steam = new File(files.getRoot(), LsfgAsset.V4.slot);
-        assertNull(install(fixture(false, true, false)));
+        assertSame(LsfgAsset.V4, install(fixture(false, true, false)));
+        assertFalse(LsfgAsset.hasV4(steam));
+        assertTrue(LsfgAsset.hasClassic(steam));
         assertSame(LsfgAsset.V4, install(fixture(true, false, false)));
+        assertTrue(LsfgAsset.hasV4(steam));
         assertFalse(LsfgAsset.hasClassic(steam));
         assertSame(LsfgAsset.V4, install(fixture(true, true, false)));
+        assertTrue(LsfgAsset.hasV4(steam));
         assertTrue(LsfgAsset.hasClassic(steam));
     }
 

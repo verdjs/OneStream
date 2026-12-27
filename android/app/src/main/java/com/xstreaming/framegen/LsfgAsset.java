@@ -38,7 +38,13 @@ public enum LsfgAsset {
 
     /** Capability check only; no build number, exact size or digest is pinned. */
     public boolean acceptsContents(File dll) {
-        return PeResources.matches(dll, this == V4 ? 401 : 0, this == V4 ? 432 : 98);
+        return this == V4
+                ? (hasV4(dll) || (!PeResources.hasId(dll, 401) && hasClassic(dll)))
+                : PeResources.matches(dll, 0, 98);
+    }
+
+    public static boolean hasV4(File dll) {
+        return PeResources.matches(dll, 401, 432);
     }
 
     public static boolean hasClassic(File dll) {
@@ -105,6 +111,17 @@ public enum LsfgAsset {
                 }
             }
             require(root > 0);
+        }
+
+        static boolean hasId(File source, int id) {
+            try (RandomAccessFile input = new RandomAccessFile(source, "r")) {
+                PeResources pe = new PeResources(input);
+                long rcData = pe.find(pe.root, 10, true);
+                pe.find(rcData, id, true);
+                return true;
+            } catch (Exception ignored) {
+                return false;
+            }
         }
 
         static boolean matches(File source, int first, int last) {

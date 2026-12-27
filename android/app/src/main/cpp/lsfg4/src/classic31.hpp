@@ -126,7 +126,7 @@ public:
         if (outputs.empty() || outputs.size() > 6 || outputs.size() % 2)
             throw std::invalid_argument("Invalid Classic output banks");
         e.maxFactor = unsigned(outputs.size() / 2 + 1);
-        const Module mod(dll);
+        const Module mod(dll, true);
         for (int id = 255; id <= 279; ++id) {
             auto shader = mod.get(id, e.props.apiVersion < VK_API_VERSION_1_2);
             e.createKernel(e.shaders[id - 255], shader, id);

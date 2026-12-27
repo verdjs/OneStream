@@ -92,7 +92,7 @@ struct Module {
         }
         throw std::runtime_error("Missing model resource " + std::to_string(id));
     }
-    explicit Module(const std::vector<uint8_t>& bytes) : file(bytes) {
+    explicit Module(const std::vector<uint8_t>& bytes, bool classic = false) : file(bytes) {
         auto pe = u32(60);
         require(u16(0) == 0x5a4d && u32(pe) == 0x4550 && u16(pe + 24) == 0x20b);
         rva = u32(pe + 24 + 128);
@@ -106,8 +106,11 @@ struct Module {
         }
         require(base != 0);
         auto resources = find(base, 10, true);
-        if (!has(resources, 401, true)) {
-            if (has(resources, 255, true) && has(resources, 400, true))
+        if (classic) {
+            if (!has(resources, 255, true) || !has(resources, 279, true))
+                throw std::runtime_error("Lossless.dll does not contain LSFG 3.1 Classic shaders");
+        } else if (!has(resources, 401, true)) {
+            if (has(resources, 255, true))
                 throw std::runtime_error("Lossless.dll contains LSFG 3.x shaders, not the LSFG 4.0 model");
             throw std::runtime_error("Lossless.dll does not contain the LSFG 4.0 model");
         }
